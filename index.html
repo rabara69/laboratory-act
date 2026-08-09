@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Grading System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 40px;
+      transition: background-color 0.3s, color 0.3s;
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0 14px 0;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 6px 4px;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 16px;
+    }
+
+    #remarks {
+      font-weight: bold;
+    }
+
+    .passed {
+      color: green;
+    }
+
+    .failed {
+      color: red;
+    }
+
+    /* Dark mode styles */
+    body.dark-mode {
+      background-color: #1e1e1e;
+      color: #f5f5f5;
+    }
+
+    body.dark-mode button {
+      background-color: #444444;
+      color: #ffffff;
+      border: 1px solid #777777;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Grading System</h1>
+
+    <label for="studentName">Student Name:</label>
+    <input type="text" id="studentName" placeholder="Enter student name">
+
+    <label for="quiz1">Quiz 1 (0-100):</label>
+    <input type="number" id="quiz1" placeholder="Enter Quiz 1 score" min="0" max="100">
+
+    <label for="quiz2">Quiz 2 (0-100):</label>
+    <input type="number" id="quiz2" placeholder="Enter Quiz 2 score" min="0" max="100">
+
+    <label for="quiz3">Quiz 3 (0-100):</label>
+    <input type="number" id="quiz3" placeholder="Enter Quiz 3 score" min="0" max="100">
+
+    <br>
+    <button onclick="computeGrade()">Compute Grade</button>
+    <button onclick="toggleDarkMode()">Dark Mode</button>
+
+    <div id="result">
+      <p><strong>Student Name:</strong> <span id="outName">-</span></p>
+      <p><strong>Average:</strong> <span id="outAverage">-</span></p>
+      <p><strong>Remarks:</strong> <span id="remarks">-</span></p>
+    </div>
+  </div>
+
+  <script>
+    function computeGrade() {
+      var name = document.getElementById("studentName").value;
+      var quiz1 = parseFloat(document.getElementById("quiz1").value);
+      var quiz2 = parseFloat(document.getElementById("quiz2").value);
+      var quiz3 = parseFloat(document.getElementById("quiz3").value);
+
+      if (name === "" || isNaN(quiz1) || isNaN(quiz2) || isNaN(quiz3)) {
+        alert("Please fill in the student name and all three quiz scores.");
+        return;
+      }
+
+      if (quiz1 < 0 || quiz1 > 100 || quiz2 < 0 || quiz2 > 100 || quiz3 < 0 || quiz3 > 100) {
+        alert("Quiz scores must be between 0 and 100.");
+        return;
+      }
+
+      var average = (quiz1 + quiz2 + quiz3) / 3;
+
+      document.getElementById("outName").innerHTML = name;
+      document.getElementById("outAverage").innerHTML = average.toFixed(2);
+
+      var remarksElement = document.getElementById("remarks");
+
+      if (average >= 75) {
+        remarksElement.innerHTML = "PASSED";
+        remarksElement.className = "passed";
+      } else {
+        remarksElement.innerHTML = "FAILED";
+        remarksElement.className = "failed";
+      }
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+  </script>
+
+</body>
+</html>
